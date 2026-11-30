@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Performance do Site · Brechic Boutique</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Performance comercial — fundo branco, verde sofisticado, Fraunces + Inter. KPIs, tabelas comparativas, gráficos interativos. Tema claro. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg-alt:#f6f8f4; --surface:#ffffff; --ink:#1b2620; --muted:#64706a;
+  --line:#e6eae1; --line-2:#eef1ea; --pine:#1f5b3c; --pine-ink:#184a30; --sage:#8aae96; --sage-soft:#eef4ec;
+  --good:#1f7a4d; --warn:#9a6a16; --warn-bg:#f8efd9; --crit:#a8392a; --crit-bg:#f8e7e2;
+  --shadow:0 1px 2px rgba(27,42,34,.04),0 10px 30px rgba(27,42,34,.05);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.58;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:560;text-wrap:balance;line-height:1.1;margin:0;color:var(--pine-ink)}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);letter-spacing:-.012em;margin-bottom:.1em}
+h3{font-size:1.1rem;font-weight:600;color:var(--ink)}
+p{margin:.5em 0}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pine)}
+.lede{color:var(--muted);font-size:1.03rem;max-width:68ch}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+.sticky b{font-family:var(--serif);font-weight:600;color:var(--pine-ink)}
+.tag{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+section{padding-block:40px;border-top:1px solid var(--line)}
+section.alt{background:var(--bg-alt)}
+.hero{padding-block:52px 30px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.022em;margin:.14em 0 .2em}
+.hero .sub{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:16px}
+.hero .sub b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:var(--shadow)}
+.kpi .k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.kpi .v{font-family:var(--serif);font-size:1.9rem;font-weight:560;margin-top:5px;font-variant-numeric:tabular-nums;color:var(--pine-ink)}
+.kpi .d{font-size:.8rem;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.delta{font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.down{color:var(--crit)}.flat{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel.good{border-left:3px solid var(--good)} .panel.warn{border-left:3px solid var(--warn)}
+.panel h3{margin-bottom:8px} .panel ol,.panel ul{margin:.3em 0 0;padding-left:20px;font-size:.93rem} .panel li{margin:.45em 0}
+.big{font-family:var(--serif);font-size:1.5rem;color:var(--pine-ink);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface);margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px}
+thead th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;background:var(--bg-alt)}
+tbody tr:last-child td{border-bottom:0}
+tr.total td{font-weight:700;background:var(--sage-soft)}
+.pos{color:var(--good);font-weight:650}.neg{color:var(--crit);font-weight:650}
+.chartcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-top:16px}
+.chartcard svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hint{font-size:.76rem;color:var(--muted);margin-top:4px}
+.note{background:var(--sage-soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.88rem;margin-top:16px}
+.note.warn{background:var(--warn-bg)}
+.muted{color:var(--muted)}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.q .item{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--shadow)}
+.q .item p{margin:.2em 0;font-size:.92rem} .q .item .ask{font-weight:650;color:var(--pine-ink)}
+/* barras interativas */
+.bar{transition:opacity .12s} .bar:hover{opacity:.82;cursor:pointer}
+.hotzone{fill:transparent;cursor:pointer}
+#tip{position:fixed;z-index:60;max-width:270px;background:#12201a;color:#fff;border-radius:12px;padding:11px 13px;font-size:.8rem;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.28);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:translateY(0)}
+#tip .tt{font-weight:700;font-size:.82rem;margin-bottom:5px;color:#cfe7d8}
+#tip .row{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+#tip .row span:last-child{font-weight:600}
+#tip .ex{margin-top:6px;color:#b9c7bf;font-size:.74rem}
+#tip .vv{color:#8fe0ad;font-weight:700}
+@media (max-width:760px){.two,.q,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sticky"><div class="wrap"><b><span>Brechic Boutique</span> — Como foi a semana no site</b><span class="tag"><span>23/11</span> a <span>29/11/2026</span></span></div></div>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Relatório do site · Semana de <span>23/11</span> a <span>29/11</span></div>
+  <h1>Como foi a semana no site</h1>
+  <p class="lede"><span>A receita das compras que o site registrou foi de <span>R$31,0 mil</span> para <span>R$22,1 mil</span> (<span>−29%</span>), as compras registradas foram de <span>228</span> para <span>174</span> (<span>−24%</span>) e o valor médio por compra, de <span>R$136</span> para <span>R$127</span> (<span>−7%</span>). A contagem de compras do site fecha nas duas semanas, e por isso essa comparação é mostrada. O resto do relatório, porém, saiu curto: a maior parte das visões detalhadas não passou na checagem de consistência e não é publicada — cada uma registra isso no próprio lugar. Este relatório mostra, em linguagem simples, o que o site registrou e o que estes dados <b>não</b> permitem afirmar.</span> Comparamos <b><span>23/11</span> a <span>29/11</span></b> com a semana anterior, <b><span>16/11</span> a <span>22/11</span></b>.</p>
+</header>
+
+<section data-secao="resumo">
+  <div class="eyebrow">Resumo da semana</div>
+  <h2>A semana em números</h2>
+  <p class="lede">Todos os números desta página vêm do <b>Google Analytics</b> (o que o site registra), exceto onde está escrito outra fonte. A receita e as compras daqui são as <b>registradas pelo site</b>: não são o faturamento aprovado da loja nem pedidos com pagamento confirmado.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="k"><span>Receita de compras no site (GA4)</span></div><div class="v"><span>R$22,1 mil</span></div><div class="d">antes <span>R$31,0 mil</span> · <span class="delta down"><span>−29%</span></span></div></div>
+    <div class="kpi"><div class="k"><span>Compras no site (GA4)</span></div><div class="v"><span>174</span></div><div class="d">antes <span>228</span> · <span class="delta down"><span>−24%</span></span></div></div>
+    <div class="kpi"><div class="k"><span>Valor médio por compra (GA4)</span></div><div class="v"><span>R$127</span></div><div class="d">antes <span>R$136</span> · <span class="delta down"><span>−7%</span></span></div></div>
+    <div class="kpi"><div class="k"><span>Receita no site por dia (GA4)</span></div><div class="v"><span>R$3,2 mil</span></div><div class="d">antes <span>R$4,4 mil</span> · <span class="delta down"><span>−29%</span></span></div></div>
+    <div class="kpi"><div class="k"><span>Visitas ao site</span></div><div class="v"><span>12.870</span></div><div class="d">antes <span>13.734</span> · <span class="delta flat"><span>—</span></span></div></div>
+    <div class="kpi"><div class="k"><span>Visitas que viraram compra</span></div><div class="v"><span>—</span></div><div class="d">sem comparação com a semana anterior</div></div>
+  </div>
+  <div class="two">
+    <div class="panel good"><h3>O que foi bem</h3><ul>
+      <li><b>A contagem de compras do site está fechada nas duas semanas:</b> <span>174</span> de <span>174</span> compras com número de pedido próprio nesta semana e <span>228</span> de <span>228</span> na anterior, com <span>0</span> sem número e <span>0</span> repetidas — por isso a comparação de receita, compras e valor médio por compra entre as semanas é mostrada.</li>
+      <li><b><span>Blusa Crepe Macio Aveline - Decote V Detalhes Dourados e Peplum</span> lidera a receita registrada pelo site:</b> <span>R$1.157</span> em <span>29</span> unidades, com <span>1.025</span> visualizações e taxa de compra por visualização de <span>2,8%</span>.</li>
+      <li><b>Peças com boa resposta para pouca vitrine:</b> <span>Blusa Peplum Malibu - Neo Crepe com Decote no Busto</span> tem a maior taxa de compra por visualização da lista (<span>3,1%</span>) sobre <span>613</span> visualizações, e <span>Cropped Corset Letizia - Neo Crepe com 7 Barbatanas</span> vem em terceiro (<span>2,8%</span>) sobre o menor número de visualizações da lista (<span>571</span>).</li>
+      <li><b>Dois dias acima do mesmo dia da semana anterior:</b> a segunda e o domingo. A quarta foi o dia de maior receita registrada pelo site nesta semana.</li>
+    </ul></div>
+    <div class="panel warn"><h3>O que merece atenção</h3><ul>
+      <li><b>Menos receita registrada pelo site:</b> de <span>R$31,0 mil</span> para <span>R$22,1 mil</span> (<span>−29%</span>), com a média por dia indo de <span>R$4,4 mil</span> para <span>R$3,2 mil</span> (<span>−29%</span>).</li>
+      <li><b>Menos compras registradas pelo site:</b> de <span>228</span> para <span>174</span> (<span>−24%</span>), e com valor médio por compra menor (<span>R$136</span> → <span>R$127</span>, <span>−7%</span>).</li>
+      <li><b>Cinco dos sete dias abaixo do mesmo dia da semana anterior:</b> a maior diferença entre as duas semanas está na quinta, seguida pela terça.</li>
+      <li><b>Boa parte do relatório não é publicada nesta semana:</b> a maioria das visões detalhadas não passou na checagem de consistência, e parte do detalhamento ficou sem dado comparável. Sem esses números, não se separa o que mudou no site.</li>
+      <li><b>Google Ads em conta separada:</b> na conta de anúncios, o investimento foi de <span>R$89</span> para <span>R$125</span>, com <span>240</span> → <span>279</span> cliques. São contagens de fontes diferentes das do site: não se somam, e uma não explica a outra.</li>
+      <li><b>Peças com muita vitrine e pouca resposta:</b> <span>Blusa Crepe Macio Eluna Halter Costa Nua Tecido Duplo</span> teve <span>1.228</span> visualizações e <span>19</span> unidades, a menor taxa de compra por visualização da lista (<span>1,5%</span>); <span>Blusa Lese Anette Batinha Halter Costas Nuas Tecido Duplo</span> vem em seguida (<span>811</span> visualizações e <span>1,8%</span>).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="alt" data-secao="dia">
+  <div class="eyebrow">Dia a dia</div>
+  <h2>Quanto o site registrou de compras em cada dia</h2>
+  <p class="lede">Cada par de barras compara o mesmo dia da semana: a barra escura é esta semana, a clara é a semana anterior. Os valores são a receita de compras registrada pelo site (Google Analytics).</p>
+  <div class="chartcard">
+    <svg id="chartDia" viewBox="0 0 720 270" role="img" aria-label="Receita de compras registrada no site por dia da semana, esta semana comparada com a anterior"></svg>
+    <div class="legend"><span><i style="background:var(--pine)"></i>Esta semana (<span>23/11</span>–<span>29/11</span>)</span><span><i style="background:var(--sage)"></i>Semana anterior (<span>16/11</span>–<span>22/11</span>)</span><span class="muted">valores em reais · passe o mouse ou toque para ver cada dia</span></div>
+  </div>
+  <p class="note"><span>Dois dos sete dias ficaram acima do mesmo dia da semana anterior: a segunda e o domingo. Os outros cinco ficaram abaixo. O dia mais forte desta semana foi a quarta, seguida pela terça e pelo domingo; o mais fraco foi a quinta. Na semana anterior os dias mais fortes eram a terça e a quarta, e a quinta vinha em terceiro — é também na quinta que aparece a maior diferença entre as duas semanas, seguida pela terça. Os valores são a receita de compras registrada pelo site em cada dia e mostram <b>quando</b> as compras aconteceram, não por quê.</span></p>
+</section>
+
+<section data-secao="crescimento">
+  <div class="eyebrow">O resultado principal</div>
+  <h2><span>De onde veio a queda das compras no site</span></h2>
+  <p class="lede"><span>As compras registradas pelo site foram de <span>228</span> para <span>174</span> (<span>−24%</span>) e a receita dessas compras, de <span>R$31,0 mil</span> para <span>R$22,1 mil</span> (<span>−29%</span>), com o valor médio por compra indo de <span>R$136</span> para <span>R$127</span> (<span>−7%</span>) e a média por dia, de <span>R$4,4 mil</span> para <span>R$3,2 mil</span> (<span>−29%</span>). A conta que separaria essa variação em seus componentes não fechou nesta semana. Aqui fica, então, só o que variou: sem apontar o que responde por quanto.</span></p>
+  <div class="two">
+    <div class="panel"><h3>1. Visitas, conversão e valor médio</h3>
+      <p><span>A separação da variação da receita registrada pelo site em seus componentes não ficou disponível nesta semana, e nenhum número dessa conta é publicado.</span></p>
+      <ul>
+        <li>Visitas ao site: <b><span>13.734</span> → <span>12.870</span></b>.</li>
+        <li>Visitas que viraram compra nesta semana: <b><span>—</span></b> (sem comparação com a semana anterior).</li>
+        <li>Valor médio por compra no site: <b><span>R$136</span> → <span>R$127</span></b>.</li>
+      </ul>
+      <p class="muted" style="font-size:.86rem"><span>Ou seja: o relatório diz o que variou — receita registrada (<span>−29%</span>), compras registradas (<span>−24%</span>) e valor médio por compra (<span>−7%</span>) —, mas não atribui esse resultado a nenhum desses componentes em particular. Essa separação só volta quando os números da semana fecharem.</span></p>
+    </div>
+    <div class="panel"><h3>2. A conta da diferença</h3>
+      <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" data-secao="conversao">
+  <div class="eyebrow">Do que o resultado é feito</div>
+  <h2><span>A conversão não pôde ser comparada</span></h2>
+  <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+</section>
+
+<section data-secao="funil">
+  <div class="eyebrow">Do acesso à compra</div>
+  <h2>Como os visitantes avançaram até a compra</h2>
+  <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+</section>
+
+<section class="alt" data-secao="canais">
+  <div class="eyebrow">De onde vieram as visitas</div>
+  <h2>Os canais que trouxeram gente</h2>
+  <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+</section>
+
+<section data-secao="aparelhos">
+  <div class="eyebrow">Celular, computador e tablet</div>
+  <h2>Em qual aparelho o site registrou compras</h2>
+  <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+</section>
+
+<section class="alt" data-secao="estados">
+  <div class="eyebrow">Por estado</div>
+  <h2>De onde vieram as visitas e as compras</h2>
+  <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+</section>
+
+<section data-secao="produtos">
+  <div class="eyebrow">O que foi comprado</div>
+  <h2>Os produtos no site</h2>
+  
+  <p class="lede">Métricas de produto do site (Google Analytics), na mesma medida do relatório de Criativos & Produtos. A <b>taxa de compra por visualização</b> = unidades compradas ÷ visualizações da peça. Ela indica quantas unidades foram compradas em relação às visualizações de cada peça.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Produto</th><th>Visualizações</th><th>Unidades</th><th>Receita</th><th>Compra por visualização</th></tr></thead>
+    <tbody>
+      <tr><td><span>Blusa Crepe Macio Aveline - Decote V Detalhes Dourados e Peplum</span></td><td><span>1.025</span></td><td><span>29</span></td><td><span>R$1.157</span></td><td><span>2,8%</span></td></tr>
+      <tr><td><span>Blusa Crepe Macio Eluna Halter Costa Nua Tecido Duplo</span></td><td><span>1.228</span></td><td><span>19</span></td><td><span>R$758</span></td><td><span>1,5%</span></td></tr>
+      <tr><td><span>Blusa Peplum Malibu - Neo Crepe com Decote no Busto</span></td><td><span>613</span></td><td><span>19</span></td><td><span>R$758</span></td><td><span>3,1%</span></td></tr>
+      <tr><td><span>Blusa Lese Anette Batinha Halter Costas Nuas Tecido Duplo</span></td><td><span>811</span></td><td><span>15</span></td><td><span>R$749</span></td><td><span>1,8%</span></td></tr>
+      <tr><td><span>Blusa Crepe Macio Vivielle Halter Bojo Tecido Duplo Pingente</span></td><td><span>771</span></td><td><span>18</span></td><td><span>R$718</span></td><td><span>2,3%</span></td></tr>
+      <tr><td><span>Blusa Alongada Taize - Neo Crepe com Amarração nas Costas e Peplum</span></td><td><span>645</span></td><td><span>17</span></td><td><span>R$678</span></td><td><span>2,6%</span></td></tr>
+      <tr><td><span>Cropped Corset Letizia - Neo Crepe com 7 Barbatanas</span></td><td><span>571</span></td><td><span>16</span></td><td><span>R$638</span></td><td><span>2,8%</span></td></tr>
+      <tr><td><span>Blusa Crepe Macio Amália - Um Ombro Só em com Amarração e Peplum</span></td><td><span>676</span></td><td><span>15</span></td><td><span>R$599</span></td><td><span>2,2%</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><span><span>Blusa Crepe Macio Aveline - Decote V Detalhes Dourados e Peplum</span> lidera a receita registrada pelo site (<span>R$1.157</span>), com <span>29</span> unidades e <span>1.025</span> visualizações. A maior taxa de compra por visualização da lista é de <span>Blusa Peplum Malibu - Neo Crepe com Decote no Busto</span> (<span>3,1%</span>), com <span>613</span> visualizações e <span>19</span> unidades — muita resposta para pouca vitrine. No extremo oposto, <span>Blusa Crepe Macio Eluna Halter Costa Nua Tecido Duplo</span> teve o maior número de visualizações da lista (<span>1.228</span>) com <span>19</span> unidades e a menor taxa (<span>1,5%</span>) — muita vitrine para pouca resposta. <span>Cropped Corset Letizia - Neo Crepe com 7 Barbatanas</span> fica do mesmo lado de <span>Blusa Peplum Malibu - Neo Crepe com Decote no Busto</span>: terceira maior taxa da lista (<span>2,8%</span>) sobre o menor número de visualizações (<span>571</span>). <span class="muted">A taxa sozinha não considera preço, estoque, margem nem investimento em cada peça.</span></span> <span class="muted">Estes números são as métricas de item registradas pelo site (GA4).</span></p>
+  
+</section>
+
+<section class="alt" data-secao="novos">
+  <div class="eyebrow">Quem visitou o site</div>
+  <h2>Visitantes novos e quem já tinha visitado o site</h2>
+  <p class="note warn">Esta medida não ficou confiável nesta semana, por isso não é mostrada.</p>
+</section>
+
+<section data-secao="medidas">
+  <div class="eyebrow">Para não confundir os números</div>
+  <h2>Duas formas de medir, que não se somam</h2>
+  <div class="two">
+    <div class="panel"><h3>Site (Google Analytics)</h3><p class="big"><span>R$22,1 mil</span></p><p class="muted" style="font-size:.86rem">Receita das compras que o site registrou na semana. Mostra o comportamento das visitas; não é o faturamento aprovado da loja.</p></div>
+    <div class="panel"><h3>Meta Ads — atribuição</h3><p class="big"><span>R$19,4 mil</span></p><p class="muted" style="font-size:.86rem">Compras que a ferramenta de anúncios atribui a si. É a conta da plataforma de anúncios, com a régua dela.</p></div>
+  </div>
+  <p class="note warn">⚠️ <b>Esses dois valores medem coisas diferentes e não devem ser somados.</b> O faturamento aprovado da loja (<span>Bagy</span>) não faz parte deste relatório. Nenhum dado pessoal de cliente é mostrado aqui.</p>
+  <h3 style="margin-top:26px">As compras registradas pelo site são confiáveis?</h3>
+  <ul>
+    <li>Esta semana: <b><span>174</span></b> compras registradas, <b><span>174</span></b> com número de pedido único, <b><span>0</span></b> sem número e <b><span>0</span></b> repetidas.</li>
+    <li>Semana anterior: <b><span>228</span></b> compras registradas, <b><span>228</span></b> com número de pedido único, <b><span>0</span></b> sem número e <b><span>0</span></b> repetidas.</li>
+  </ul>
+  
+  <p class="note">Nas duas semanas, as compras registradas fecham com o total do site, e as compras sem número de pedido ou com número repetido ficam dentro do limite do método. Por isso a comparação entre as semanas é mostrada.</p>
+  
+</section>
+
+<section data-secao="conclusao">
+  <div class="eyebrow">Conclusão</div>
+  <h2>O site evoluiu?</h2>
+  <div class="q">
+    <div class="item"><p class="ask">O site registrou mais compras?</p><p><span><b>Menos, pela medida do site.</b> A receita de compras registrada pelo site foi de <span>R$31,0 mil</span> para <span>R$22,1 mil</span> (<span>−29%</span>) e as compras registradas, de <span>228</span> para <span>174</span> (<span>−24%</span>); o valor médio por compra foi de <span>R$136</span> para <span>R$127</span> (<span>−7%</span>) e a média por dia, de <span>R$4,4 mil</span> para <span>R$3,2 mil</span> (<span>−29%</span>). São compras e receita <b>registradas pelo site</b>, não a medida que a <span>Bagy</span> registra.</span></p></div>
+    <div class="item"><p class="ask">O site converteu melhor?</p><p>Não dá para responder nesta edição: a comparação da conversão entre as semanas não tem medição suficiente.</p></div>
+    <div class="item"><p class="ask">Em que aparelho cresceu?</p><p>Não dá para responder nesta edição: a divisão das visitas e das compras por aparelho não tem medição consistente.</p></div>
+    <div class="item"><p class="ask">Como se divide a diferença da receita?</p><p>Não dá para dividir nesta edição a diferença da receita entre visitas, conversão e valor médio: essa conta não tem medição suficiente. Os números acima mostram o que variou, sem indicar a causa.</p></div>
+    <div class="item"><p class="ask">O que ficou mais fraco?</p><p><span>Nos dias, cinco dos sete ficaram abaixo do mesmo dia da semana anterior, e a maior diferença entre as duas semanas está na quinta, seguida pela terça. Na lista de produtos, <span>Blusa Crepe Macio Eluna Halter Costa Nua Tecido Duplo</span> teve o maior número de visualizações (<span>1.228</span>) com a menor taxa de compra por visualização da lista (<span>1,5%</span>), e <span>Blusa Lese Anette Batinha Halter Costas Nuas Tecido Duplo</span> fica do mesmo lado (<span>811</span> visualizações e <span>1,8%</span>). Fora disso, nada: as demais visões detalhadas não passaram na checagem desta semana e não entram nesta leitura.</span></p></div>
+    <div class="item"><p class="ask">Dá para confiar nos números?</p><p><span>Os números vêm do Google Analytics, ou seja, do que o site registra. Nas duas semanas as compras registradas fecham com o total do site e todas têm número de pedido próprio (<span>174</span> de <span>174</span> nesta semana, com <span>0</span> sem número e <span>0</span> repetidas; <span>228</span> de <span>228</span> na semana anterior) — por isso a comparação de receita, compras e valor médio por compra entre as semanas é mostrada. Fora desses totais, esta semana tem pouca coisa publicável: as visões por canal, por aparelho, por estado de quem visitou, do caminho até a compra, da conversão e da divisão entre visitantes novos e recorrentes não ficaram confiáveis, e o detalhamento por etapa do caminho até a compra ficou sem dado comparável. Nenhum número dessas visões entra nesta leitura, e a conta que separaria a variação em visitas, conversão e valor médio não foi feita. O relatório também não mostra a conversão do site nem a variação das visitas nesta semana. E as medidas não se somam: o site (<span>R$22,1 mil</span>), a atribuição do Meta Ads (<span>R$19,4 mil</span>) e a conta do Google Ads (<span>R$125</span> de investimento nesta semana, contra <span>R$89</span> na anterior) contam coisas diferentes, e a medida que a <span>Bagy</span> registra não faz parte deste relatório.</span></p></div>
+  </div>
+</section>
+
+<div style="padding-block:40px 24px;border-top:1px solid var(--line);text-align:center">
+  <div class="eyebrow" style="color:var(--sage)"><span>Brechic Boutique</span> · Como foi a semana no site</div>
+  <p class="muted" style="font-size:.84rem;margin-top:6px">Semana de <span>23/11</span> a <span>29/11/2026</span> · comparada com <span>16/11</span> a <span>22/11</span></p>
+</div>
+
+</div>
+
+<script type="application/json" id="dados-graficos">{"classificacoes": [], "dias": [{"a": 2497.87, "b": 3249.33, "d": "Segunda", "dt1": "16/11", "dt2": "23/11"}, {"a": 6574.23, "b": 3588.21, "d": "Terça", "dt1": "17/11", "dt2": "24/11"}, {"a": 6266.92, "b": 4248.72, "d": "Quarta", "dt1": "18/11", "dt2": "25/11"}, {"a": 5542.68, "b": 2172.57, "d": "Quinta", "dt1": "19/11", "dt2": "26/11"}, {"a": 3636.68, "b": 2853.46, "d": "Sexta", "dt1": "20/11", "dt2": "27/11"}, {"a": 4039.96, "b": 2375.7, "d": "Sábado", "dt1": "21/11", "dt2": "28/11"}, {"a": 2480.36, "b": 3580.01, "d": "Domingo", "dt1": "22/11", "dt2": "29/11"}]}</script>
+<script>
+(function(){
+  var dados=JSON.parse(document.getElementById('dados-graficos').textContent);
+  var tip=document.getElementById('tip');
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);return e;}
+  function fmt(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR');}
+  function fmtE(n){return n===null?'agrupado em demais':'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function pct(a,b){if(!a||b===null)return '—';var v=(b/a-1)*100;return (v>=0?'+':'')+v.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function passo(max){var bruto=max/4,p=Math.pow(10,Math.floor(Math.log(bruto)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(m[i]*p>=bruto)return m[i]*p;}return 10*p;}
+  function rotulo(g){return g>=1000?(g/1000).toLocaleString('pt-BR')+'k':String(g);}
+  function showTip(html,x,y){
+    tip.innerHTML=html; tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight;
+    var px=x+14, py=y+14;
+    if(px+w>window.innerWidth-8) px=x-w-14;
+    if(px<8) px=8;
+    if(py+h>window.innerHeight-8) py=y-h-14;
+    if(py<8) py=8;
+    tip.style.left=px+'px'; tip.style.top=py+'px';
+  }
+  function hideTip(){tip.classList.remove('on');}
+  document.addEventListener('scroll',hideTip,true);
+  document.addEventListener('click',function(e){ if(!e.target.closest('.hotzone')) hideTip(); });
+
+  (function(){
+    var svg=document.getElementById('chartDia'); if(!svg) return;
+    var dias=dados.dias, W=720,H=270,padL=36,padR=8,padT=18,padB=46;
+    var plotW=W-padL-padR, plotH=H-padT-padB, base=padT+plotH;
+    // Sem comparação (integridade ou quebra), o processador zera todo o dia anterior: o tooltip não mostra semana anterior.
+    var semAnterior=dias.every(function(o){return o.a===null;});
+    var maior=0; dias.forEach(function(o){maior=Math.max(maior,o.a||0,o.b||0);}); if(!maior) maior=1;
+    var step=passo(maior), max=Math.ceil(maior/step)*step;
+    for(var g=step;g<=max+step/1000;g+=step){
+      var y=base-(g/max)*plotH;
+      svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,stroke:'var(--line-2)'}));
+      var t=el('text',{x:4,y:y+3,'font-size':9,fill:'var(--muted)'});t.textContent=rotulo(g);svg.appendChild(t);
+    }
+    var gw=plotW/dias.length, bw=Math.min(26,gw*0.28);
+    dias.forEach(function(o,i){
+      var gx=padL+i*gw, cx=gx+gw/2, xa=cx-bw-3, xb=cx+3;
+      if(o.a!==null){var ha=(o.a/max)*plotH;svg.appendChild(el('rect',{class:'bar',x:xa,y:base-ha,width:bw,height:ha,rx:3,fill:'var(--sage)'}));}
+      if(o.b!==null){var hb=(o.b/max)*plotH;svg.appendChild(el('rect',{class:'bar',x:xb,y:base-hb,width:bw,height:hb,rx:3,fill:'var(--pine)'}));}
+      var lab=el('text',{x:cx,y:base+16,'font-size':10,fill:'var(--muted)','text-anchor':'middle'});lab.textContent=o.d.slice(0,3).toLowerCase();svg.appendChild(lab);
+      if(o.evento){var lv=el('text',{x:cx,y:base+30,'font-size':8.5,fill:'var(--pine)','text-anchor':'middle','font-weight':'700'});lv.textContent=o.evento+' '+o.dt2;svg.appendChild(lv);}
+      var hz=el('rect',{class:'hotzone',x:gx,y:padT,width:gw,height:plotH});
+      function move(e){
+        var html='<div class="tt">'+o.d+' — '+o.dt2+(o.evento?' · '+esc(o.evento):'')+'</div>'+
+          '<div class="row"><span>Esta semana</span><span class="vv">'+fmtE(o.b)+'</span></div>'+
+          (semAnterior?'':'<div class="row"><span>Mesmo dia antes ('+o.dt1+')</span><span>'+fmtE(o.a)+'</span></div>'+
+          '<div class="row"><span>Variação</span><span>'+pct(o.a,o.b)+'</span></div>')+
+          '<div class="ex">Receita de compras registrada pelo site nesse dia (Google Analytics).</div>';
+        showTip(html,e.clientX,e.clientY);
+      }
+      hz.addEventListener('mouseenter',move);hz.addEventListener('mousemove',move);
+      hz.addEventListener('mouseleave',hideTip);
+      hz.addEventListener('click',function(e){e.stopPropagation();move(e);});
+      svg.appendChild(hz);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
